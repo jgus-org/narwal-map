@@ -66,7 +66,7 @@ nix run .                              # from the repo root; then open http://lo
 nix run . -- --dry-run --port 8771     # server flags go after --
 ```
 
-The flake (`flake.nix`) bundles the Python deps (`aiohttp` and `websockets` from nixpkgs, plus `bbpb` built from the PyPI release its producer pins), so no `/tmp/narwal-pydeps` step is needed; `git add flake.nix flake.lock` so `nix run .` can see them. It runs the working-tree `server.py`, so UI edits stay live (refresh the browser). `nix develop` drops into a shell with the same Python for the other `tools/*.py`. The server adds the bundled `narwal_client` from `/service` to `sys.path` at runtime (this host).
+The flake (`flake.nix`) bundles the Python deps (`aiohttp` and `websockets` from nixpkgs, plus `bbpb` built from the PyPI release its producer pins), so no `/tmp/narwal-pydeps` step is needed. It runs the working-tree `server.py`, so UI edits stay live (refresh the browser). `nix develop` drops into a shell with the same Python for the other `tools/*.py`. The server adds the bundled `narwal_client` from `/service` to `sys.path` at runtime (this host).
 
 ### Flake outputs
 
